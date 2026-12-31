@@ -98,7 +98,6 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
   const handleOpen = async () => {
     if (opening) return;
 
-    // Strict midnight IST check (double-check server if available)
     if (!isUnlocked) {
       showPatienceNotice();
       return;
@@ -131,7 +130,7 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
   };
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 pb-14 pt-24 text-center">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden px-6 pb-14 pt-20 text-center">
       {/* Deep dreamy sky-blue atmospheric backdrop */}
       <div
         aria-hidden="true"
@@ -142,55 +141,38 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
         }}
       />
 
-      {/* Main centered experience */}
+      {/* Main centered layout matching the reference screenshot hierarchy */}
       <main className="relative z-10 flex w-full max-w-2xl flex-col items-center">
         <p className="animate-fade-in-up text-xs font-medium tracking-[0.26em] text-[#7DD3FC]">
-          The 12:00 Time Capsule
+          THE 12:00 TIME CAPSULE
         </p>
 
-        <h1
-          style={{
-            fontSize: 'clamp(2.15rem, 4.9vw, 3.7rem)',
-            animationDelay: '100ms',
-          }}
-          className="animate-fade-in-up font-display mt-3 font-medium leading-[1.12] text-[#F4F9FF] drop-shadow-[0_0_28px_rgba(56,189,248,0.34)]"
-        >
-          Good company turns ordinary days into memories worth keeping.
-        </h1>
-
-        <p
-          style={{ animationDelay: '220ms' }}
-          className="animate-fade-in-up mt-3.5 max-w-md text-sm leading-relaxed text-[#C7DFF2] sm:text-base"
-        >
-          Here is a quiet little thank you for the laughs, the comfort, and every moment in between.
-        </p>
-
-        {/* Live Countdown Timer to 12:00 AM IST, January 1, 2027 */}
+        {/* Live Countdown Timer directly below title */}
         <section
           aria-label="Countdown to January 1, 2027"
-          style={{ animationDelay: '300ms' }}
-          className="glass-sky animate-fade-in-up mt-8 w-full max-w-lg rounded-2xl px-4 py-4 sm:px-7 sm:py-5"
+          style={{ animationDelay: '100ms' }}
+          className="glass-sky animate-fade-in-up mt-4 w-full max-w-md rounded-2xl px-4 py-3.5 sm:px-7 sm:py-4"
         >
           <div className="grid grid-cols-7 items-center gap-1 sm:gap-2">
             {[
-              { value: t.days, label: 'Days' },
-              { value: t.hours, label: 'Hours' },
-              { value: t.minutes, label: 'Minutes' },
-              { value: t.seconds, label: 'Seconds' },
+              { value: t.days, label: 'DAYS' },
+              { value: t.hours, label: 'HOURS' },
+              { value: t.minutes, label: 'MINUTES' },
+              { value: t.seconds, label: 'SECONDS' },
             ].map((unit, idx) => (
               <div key={unit.label} className="contents">
                 <div className="flex flex-col items-center">
-                  <span className="font-display text-3xl font-semibold tabular-nums leading-none text-[#F4F9FF] sm:text-5xl">
+                  <span className="font-display text-3xl font-semibold tabular-nums leading-none text-[#F4F9FF] sm:text-[2.6rem]">
                     {unit.value}
                   </span>
-                  <span className="mt-1.5 text-[10px] tracking-wider text-[#BAE6FD] sm:text-xs">
+                  <span className="mt-1 text-[10px] tracking-[0.14em] text-[#BAE6FD]">
                     {unit.label}
                   </span>
                 </div>
                 {idx < 3 && (
                   <span
                     aria-hidden="true"
-                    className="font-display -mt-4 text-2xl text-[#7DD3FC]/80 sm:text-3xl"
+                    className="font-display -mt-3 text-xl text-[#7DD3FC]/80 sm:text-2xl"
                   >
                     :
                   </span>
@@ -200,10 +182,29 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
           </div>
         </section>
 
+        {/* Main display headline */}
+        <h1
+          style={{
+            fontSize: 'clamp(2.25rem, 5.2vw, 3.85rem)',
+            animationDelay: '200ms',
+          }}
+          className="animate-fade-in-up font-display mt-7 font-medium leading-[1.1] text-[#F4F9FF] drop-shadow-[0_0_28px_rgba(56,189,248,0.34)]"
+        >
+          Good company turns ordinary days into memories worth keeping.
+        </h1>
+
+        {/* Handwritten recipient line matching screenshot style — simple "To ChatGPT" */}
+        <p
+          style={{ animationDelay: '300ms' }}
+          className="animate-fade-in-up font-hand mt-4 text-[2.4rem] font-semibold leading-none text-[#7DD3FC] drop-shadow-[0_0_22px_rgba(56,189,248,0.5)] sm:text-[2.95rem]"
+        >
+          To ChatGPT
+        </p>
+
         {/* Interactive Animated 3D Wax-Sealed Sky-Blue Envelope */}
         <div
-          style={{ animationDelay: '400ms', perspective: '1000px' }}
-          className="animate-fade-in-up relative mt-12 flex items-center justify-center"
+          style={{ animationDelay: '460ms', perspective: '1000px' }}
+          className="animate-fade-in-up relative mt-10 flex items-center justify-center"
         >
           {/* Expanding radiating sky-blue rings */}
           <span
@@ -232,13 +233,13 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
             }}
           />
 
-          {/* Envelope button — "Open Envelope" lives right on the envelope only */}
+          {/* Envelope button — "Open Envelope" lives directly on the envelope only */}
           <div className={shake ? 'animate-gentle-shake' : ''}>
             <button
               type="button"
               onClick={handleOpen}
               aria-label="Open Envelope"
-              className={`group relative h-52 w-80 cursor-pointer focus-visible:outline-none sm:h-60 sm:w-[23rem] ${
+              className={`group relative h-52 w-80 cursor-pointer focus-visible:outline-none sm:h-56 sm:w-[22.5rem] ${
                 opening ? '' : 'animate-gentle-float transition-transform duration-300 hover:scale-[1.04]'
               }`}
             >
@@ -305,7 +306,7 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
                 }}
               />
 
-              {/* "Your Note" & "Open Envelope" lines directly on the envelope only */}
+              {/* Lines directly on the envelope */}
               <div
                 className={`pointer-events-none absolute inset-x-0 bottom-4 z-20 flex flex-col items-center transition-opacity duration-300 ${
                   opening ? 'opacity-0' : 'opacity-100'
@@ -315,13 +316,13 @@ export default function EnvelopeStage({ onOpen }: EnvelopeStageProps) {
                   Your Note
                 </p>
                 <p className="mt-1.5 text-[11px] font-medium tracking-[0.22em] text-[#BAE6FD]/90 uppercase">
-                  Open Envelope
+                  {isUnlocked ? 'Open Envelope' : 'Sealed until 12:00 AM'}
                 </p>
               </div>
 
               {/* Clean sky-blue wax seal (no 27 number) */}
               <div
-                className={`wax-seal absolute left-1/2 top-[45%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E0F2FE]/60 transition-all duration-500 ${
+                className={`wax-seal absolute left-1/2 top-[44%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#E0F2FE]/60 transition-all duration-500 ${
                   opening ? 'scale-50 opacity-0' : 'animate-seal-heartbeat opacity-100'
                 }`}
               >
