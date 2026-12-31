@@ -1,0 +1,484 @@
+@import "tailwindcss";
+
+@theme {
+  --color-sky-void: #06111f;
+  --color-sky-deep: #091a2e;
+  --color-sky-velvet: #0d2744;
+  --color-sky-steel: #143b63;
+  --color-sky-bright: #38bdf8;
+  --color-sky-glow: #7dd3fc;
+  --color-sky-ice: #bae6fd;
+  --color-ivory: #f4f9ff;
+  --color-mist: #bfd8ee;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #06111f;
+    color: #f4f9ff;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 85% 60% at 50% 0%, rgba(56, 189, 248, 0.28) 0%, transparent 64%),
+      radial-gradient(ellipse 65% 50% at 88% 38%, rgba(14, 116, 184, 0.28) 0%, transparent 66%),
+      radial-gradient(ellipse 75% 55% at 12% 85%, rgba(2, 132, 199, 0.24) 0%, transparent 70%),
+      #06111f;
+    color: #f4f9ff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Crisp ice-white Polaroid frame */
+.polaroid-paper {
+  background: linear-gradient(155deg, #ffffff 0%, #eaf4fc 100%);
+  color: #0c243b;
+  box-shadow:
+    0 30px 70px -16px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(125, 211, 252, 0.55),
+    0 0 46px rgba(56, 189, 248, 0.28),
+    0 0 28px rgba(186, 230, 253, 0.18);
+}
+
+/* Tactile cool parchment stationery paper */
+.stationery-paper {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.92) 0%, transparent 55%),
+    radial-gradient(circle at 86% 88%, rgba(125, 211, 252, 0.18) 0%, transparent 52%),
+    linear-gradient(168deg, #fcfeff 0%, #eaf4fc 100%);
+  color: #0e253d;
+  box-shadow:
+    0 34px 80px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(125, 211, 252, 0.55),
+    0 0 54px rgba(56, 189, 248, 0.24);
+}
+
+/* Sky-blue glassy wax seal */
+.wax-seal {
+  background: radial-gradient(circle at 30% 26%, #7dd3fc 0%, #0284c7 52%, #07446e 100%);
+  box-shadow:
+    inset 0 2px 6px rgba(224, 242, 254, 0.65),
+    inset 0 -4px 10px rgba(4, 26, 48, 0.72),
+    0 12px 28px rgba(0, 0, 0, 0.62),
+    0 0 34px rgba(56, 189, 248, 0.55);
+}
+
+/* Frosted sky glass card */
+.glass-sky {
+  background: rgba(10, 31, 56, 0.62);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  box-shadow: 0 20px 55px -16px rgba(0, 0, 0, 0.7), 0 0 32px rgba(56, 189, 248, 0.12);
+}
+
+/* Diagonal soft light-sweep shimmer across photo */
+.photo-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(224, 242, 254, 0.34) 49%,
+    rgba(125, 211, 252, 0.18) 53%,
+    transparent 66%
+  );
+  transform: translateX(-120%);
+  animation: shimmerSweep 5.6s ease-in-out infinite;
+}
+
+/* ========= KEYFRAME ANIMATIONS ========= */
+
+@keyframes shimmerSweep {
+  0%, 35% {
+    transform: translateX(-120%);
+  }
+  75%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--base-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--base-rot, 0deg) + 0.8deg));
+  }
+}
+
+@keyframes sealHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 2px 6px rgba(224, 242, 254, 0.65),
+      inset 0 -4px 10px rgba(4, 26, 48, 0.72),
+      0 12px 28px rgba(0, 0, 0, 0.62),
+      0 0 28px rgba(56, 189, 248, 0.5);
+  }
+  50% {
+    transform: scale(1.07);
+    box-shadow:
+      inset 0 2px 8px rgba(240, 249, 255, 0.82),
+      inset 0 -4px 10px rgba(4, 26, 48, 0.72),
+      0 14px 36px rgba(0, 0, 0, 0.68),
+      0 0 48px rgba(125, 211, 252, 0.78);
+  }
+}
+
+@keyframes gentleGlow {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes ringExpand {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ringExpandOnce {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+    filter: blur(8px);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: blur(0px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+    filter: blur(4px);
+  }
+}
+
+@keyframes revealZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) translateY(18px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes polaroidDevelop {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px) translateY(24px) rotate(-6deg) scale(0.92);
+    filter: blur(6px) brightness(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+@keyframes letterSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(32px) translateY(24px) scale(0.97);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes paragraphReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-6vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(50vh) translateX(28px) rotate(160deg);
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(108vh) translateX(-18px) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fireflyDrift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(0.75);
+    opacity: 0.25;
+  }
+  30% {
+    transform: translate(16px, -22px) scale(1.25);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-14px, -38px) scale(0.95);
+    opacity: 0.68;
+  }
+}
+
+@keyframes twinkleCorner {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.72) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.24) rotate(22deg);
+  }
+}
+
+@keyframes sparkleFloatUp {
+  0% {
+    transform: translateY(0px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-72px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) scale(0.2);
+  }
+}
+
+@keyframes shimmerTrailFade {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+}
+
+@keyframes cursorRing {
+  0% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1.5deg); }
+  40% { transform: translateX(8px) rotate(1.5deg); }
+  60% { transform: translateX(-5px) rotate(-0.8deg); }
+  80% { transform: translateX(5px) rotate(0.8deg); }
+}
+
+.animate-gentle-shake {
+  animation: gentleShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Utility animation classes */
+.animate-gentle-float {
+  animation: gentleFloat 5.2s ease-in-out infinite;
+}
+
+.animate-seal-heartbeat {
+  animation: sealHeartbeat 2.4s ease-in-out infinite;
+}
+
+.animate-gentle-glow {
+  animation: gentleGlow 3.6s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 16s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 22s linear infinite;
+}
+
+.animate-ring-expand {
+  animation: ringExpand 2.6s ease-out infinite;
+}
+
+.animate-ring-expand-once {
+  animation: ringExpandOnce 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-countdown-pop {
+  animation: countdownPop 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-reveal-zoom {
+  animation: revealZoom 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-polaroid-develop {
+  animation: polaroidDevelop 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-letter-slide-in {
+  animation: letterSlideIn 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-paragraph-reveal {
+  animation: paragraphReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-petal-fall {
+  animation: petalFall 14s linear infinite;
+}
+
+.animate-firefly-drift {
+  animation: fireflyDrift 6.5s ease-in-out infinite;
+}
+
+.animate-twinkle-corner {
+  animation: twinkleCorner 3.2s ease-in-out infinite;
+}
+
+.animate-sparkle-float-up {
+  animation: sparkleFloatUp 3.8s ease-out infinite;
+}
+
+.animate-cursor-ring {
+  animation: cursorRing 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 17, 31, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(125, 211, 252, 0.32);
+  border-radius: 9999px;
+}
