@@ -1,4 +1,4 @@
-const PHOTO_URL = '/assets/aistudio/IMG_20261231_232916_c8fcf879.jpg';
+const PHOTO_URL = `${import.meta.env.BASE_URL}assets/aistudio/IMG_20261231_232916_c8fcf879.jpg`;
 
 const LETTER_PARAGRAPHS = [
   'As 2026 comes to an end, I just want to wish you a wonderful year ahead filled with happiness, success, good health, peace, and countless reasons to smile.',
